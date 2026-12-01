@@ -1,0 +1,33 @@
+# Tenzy
+
+> Tenzy is a rent, tenant and PG/hostel management app for property owners in India. It works offline, keeps tenant data on the owner's phone, and is available in 14 Indian languages. Free to use.
+
+## Product
+- [Home](https://tenzy.in/): what Tenzy does — floor-by-floor room map, tenants and ID papers, rent and WhatsApp reminders, electricity bills, move-out history
+- [About](https://tenzy.in/about): who builds Tenzy and why
+
+## Guides and free tools
+- [How to run a PG or hostel](https://tenzy.in/guides/pg-management)
+- [Tenant police verification in India](https://tenzy.in/guides/tenant-police-verification)
+- [Rent agreement basics](https://tenzy.in/guides/rent-agreement)
+- [Rent receipt generator for HRA](https://tenzy.in/tools/rent-receipt): free, runs in the browser
+- [Electricity bill split calculator](https://tenzy.in/tools/electricity-bill-split): free, runs in the browser
+- [Hindi home page](https://tenzy.in/hi)
+- [Marathi home page](https://tenzy.in/mr)
+- [Bengali home page](https://tenzy.in/bn)
+- [Telugu home page](https://tenzy.in/te)
+- [Tamil home page](https://tenzy.in/ta)
+- [Gujarati home page](https://tenzy.in/gu)
+- [Urdu home page](https://tenzy.in/ur)
+- [Kannada home page](https://tenzy.in/kn)
+- [Odia home page](https://tenzy.in/or)
+- [Malayalam home page](https://tenzy.in/ml)
+- [Punjabi home page](https://tenzy.in/pa)
+- [Assamese home page](https://tenzy.in/as)
+- [Maithili home page](https://tenzy.in/mai)
+
+## Policies
+- [Privacy policy](https://tenzy.in/privacy): what stays on the phone, what is shared and only with consent
+- [Terms](https://tenzy.in/terms)
+- [Delete my data](https://tenzy.in/delete-my-data)
+- [Contact](https://tenzy.in/contact)

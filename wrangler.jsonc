@@ -1,0 +1,11 @@
+// Cloudflare Workers settings for the website (built with the OpenNext adapter).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tenzy-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tenzy-web" }],
+  "observability": { "enabled": true }
+}

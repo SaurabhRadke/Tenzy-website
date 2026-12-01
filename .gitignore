@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+.env.local
 
 # vercel
 .vercel
@@ -39,3 +41,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# filled-in admin script (contains a password hash)
+supabase/*.local.sql
+logindet.txt
+
+# Cloudflare build
+.open-next
+.wrangler
+.dev.vars
