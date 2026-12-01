@@ -755,3 +755,14 @@ html.js .is-in .rooms-wave .room {
   height: 22px;
   color: var(--warn);
 }
+
+/* Phones: less padding around the waitlist form, so its fields get the width. */
+@media (max-width: 560px) {
+  .cta-band.cta-v3 {
+    padding: 28px 16px;
+  }
+
+  .cta-v3 .cta-form {
+    padding: 16px;
+  }
+}

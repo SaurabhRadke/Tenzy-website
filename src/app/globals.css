@@ -2978,7 +2978,7 @@ textarea.input {
 /* Content cards (guides, tools) */
 .content-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 16px;
   margin-top: 24px;
 }
@@ -3449,4 +3449,177 @@ html body :is(:lang(hi), :lang(mr), :lang(mai), :lang(bn), :lang(as), :lang(te),
 
 html.js body :is(:lang(hi), :lang(mr), :lang(mai), :lang(bn), :lang(as), :lang(te), :lang(ta), :lang(gu), :lang(kn), :lang(or), :lang(ml), :lang(pa), :lang(ur)) [data-reveal]:not(.is-in) .split-word {
   transform: translate3d(0, 160%, 0);
+}
+
+/* ---------- Privacy page blocks ---------- */
+.prose .compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.prose .compare > div {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.prose .retention {
+  display: grid;
+  gap: 8px;
+}
+
+.prose .retention > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.prose .retention b {
+  color: var(--text);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  /* The contents list becomes one swipeable row, so the page itself starts sooner. */
+  .toc {
+    min-width: 0;
+  }
+
+  .toc ol {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .toc li {
+    flex: none;
+  }
+
+  .toc a {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .legal-section {
+    scroll-margin-top: calc(var(--header-h) + 12px);
+  }
+}
+
+@media (max-width: 560px) {
+  .legal-section {
+    padding: 20px 18px;
+  }
+
+  .legal-section header {
+    gap: 12px;
+  }
+
+  .legal-section h2 {
+    font-size: 1.15rem;
+  }
+
+  .prose {
+    overflow-wrap: break-word;
+  }
+
+  /* The permissions table reads as one card per permission. */
+  .prose .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .prose .table-wrap :is(table, tbody, tr, td) {
+    display: block;
+  }
+
+  .prose .table-wrap tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .prose .table-wrap tr:last-child {
+    border-bottom: 0;
+  }
+
+  .prose .table-wrap td {
+    padding: 2px 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .prose .table-wrap td:first-child {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .prose .table-wrap td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--subtle);
+  }
+
+  .path-card {
+    padding: 22px 18px;
+  }
+
+  .input {
+    text-overflow: ellipsis;
+  }
+
+  .waitlist-form .btn-block {
+    padding-inline: 16px;
+  }
+}
+
+/* Easier tapping on touch screens. */
+@media (pointer: coarse) {
+  .footer-grid ul a,
+  .footer-languages a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* The narrowest phones: the header has no room for the button, which the first screen repeats anyway. */
+@media (max-width: 359px) {
+  .nav-cta > .btn-primary {
+    display: none;
+  }
+}
+
+/* Long words in Indian scripts may break rather than push the page sideways. */
+@media (max-width: 400px) {
+  h1,
+  h2,
+  h3,
+  p,
+  li {
+    overflow-wrap: anywhere;
+  }
+
+  .story-steps,
+  .story-step {
+    min-width: 0;
+    max-width: 100%;
+  }
 }

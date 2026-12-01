@@ -133,28 +133,28 @@ const sections: LegalItem[] = [
             <tbody>
               <tr>
                 <td>Camera</td>
-                <td>When you take a photo of a property, tenant, ID paper or meter</td>
-                <td>Saved on your phone only</td>
+                <td data-label="When">When you take a photo of a property, tenant, ID paper or meter</td>
+                <td data-label="Result">Saved on your phone only</td>
               </tr>
               <tr>
                 <td>Photos</td>
-                <td>When you choose pictures from your gallery. On newer phones the system picker shares only the photos you choose.</td>
-                <td>Saved on your phone only</td>
+                <td data-label="When">When you choose pictures from your gallery. On newer phones the system picker shares only the photos you choose.</td>
+                <td data-label="Result">Saved on your phone only</td>
               </tr>
               <tr>
                 <td>Location (while using the app)</td>
-                <td>Only when you tap &quot;Use my current location&quot; to pin a property. Never in the background.</td>
-                <td>Saved on your phone only. See &quot;Services the app talks to&quot; for the address lookup and map preview.</td>
+                <td data-label="When">Only when you tap &quot;Use my current location&quot; to pin a property. Never in the background.</td>
+                <td data-label="Result">Saved on your phone only. See &quot;Services the app talks to&quot; for the address lookup and map preview.</td>
               </tr>
               <tr>
                 <td>Fingerprint or Face ID</td>
-                <td>To unlock the app instead of typing your PIN</td>
-                <td>Handled by your phone. The app only learns &quot;matched&quot; or &quot;not matched&quot;.</td>
+                <td data-label="When">To unlock the app instead of typing your PIN</td>
+                <td data-label="Result">Handled by your phone. The app only learns &quot;matched&quot; or &quot;not matched&quot;.</td>
               </tr>
               <tr>
                 <td>Internet</td>
-                <td>For the map preview, and for usage stats if you allow them</td>
-                <td>See below</td>
+                <td data-label="When">For the map preview, and for usage stats if you allow them</td>
+                <td data-label="Result">See below</td>
               </tr>
             </tbody>
           </table>
