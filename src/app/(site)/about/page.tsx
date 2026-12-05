@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/about",
   title: "About",
   description: `Why ${site.name} exists: a simple, private rent and tenant manager for Indian PG, hostel, flat and shop owners, in 14 languages.`,

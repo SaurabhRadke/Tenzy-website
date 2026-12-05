@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { AuthShell } from "@/components/auth-shell";
+import { pageMetadata } from "@/lib/seo";
 
 import { SignupForm } from "./signup-form";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  ownImage: true,
+  path: "/signup",
   title: "Create your Tenzy Cloud account",
   description: "Create a Tenzy Cloud account with your mobile number. The same account works in the app.",
-  alternates: { canonical: "/signup" },
-};
+});
 
 export default function SignupPage() {
   return (

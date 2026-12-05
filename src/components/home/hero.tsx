@@ -9,7 +9,8 @@ import { site } from "@/lib/site";
 
 import { HomeScreen, Phone } from "./phone-screens";
 
-// Above the fold: the promise in three lines that rise word by word, and the app's home screen drifting on scroll.
+// Above the fold: the promise in three lines and the app's home screen drifting on scroll. The motion here is
+// CSS only and never hides the text, so it shows before any JavaScript has loaded.
 export function Hero() {
   const status = launchStatus();
   return (
@@ -19,17 +20,17 @@ export function Hero() {
           <span className="eyebrow hero-in">
             <span className={status.live ? "dot" : "dot dot-pulse"} /> {status.text}
           </span>
-          <h1 id="hero-title" data-reveal="words">
+          <h1 id="hero-title">
             <TWords k="hero1" />
             <br />
             <TWords k="hero2" start={2} />
             <br />
             <TWords k="hero3" start={4} className="soft" />
           </h1>
-          <p className="hero-lede" data-reveal style={{ "--d": 3 } as React.CSSProperties}>
+          <p className="hero-lede hero-in delay-1">
             <T k="heroLede" />
           </p>
-          <div className="hero-actions" data-reveal style={{ "--d": 4 } as React.CSSProperties}>
+          <div className="hero-actions hero-in delay-2">
             <GetAppButton tag={{ source: "website", medium: "organic", campaign: "home-hero" }} />
             {cloudEnabled && (
               <Link href="/pricing" className="btn btn-outline btn-lg magnetic">
@@ -37,7 +38,7 @@ export function Hero() {
             </Link>
             )}
           </div>
-          <ul className="hero-note" data-reveal style={{ "--d": 5 } as React.CSSProperties}>
+          <ul className="hero-note hero-in delay-3">
             <li>
               <LuCheck aria-hidden /> {cloudEnabled ? <T k="free" vars={{ n: site.cloud.freePropertyLimit }} /> : <Tx s="Free to use" />}
             </li>

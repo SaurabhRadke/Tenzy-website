@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/refund-policy",
   title: "Refund and cancellation policy",
   description: `How ${site.name} Cloud billing, cancellation and refunds work.`,

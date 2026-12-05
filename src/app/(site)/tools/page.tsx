@@ -8,6 +8,7 @@ import { TOOLS } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/tools",
   title: "Free tools for landlords and PG owners",
   description: "Free rent receipt generator for HRA and electricity bill split calculator. No sign-up, nothing uploaded.",

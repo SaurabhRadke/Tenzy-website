@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/contact",
   title: "Contact",
   description: `Get help with ${site.name}: support, billing, privacy and grievances.`,

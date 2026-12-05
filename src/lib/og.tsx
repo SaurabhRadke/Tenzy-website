@@ -5,16 +5,22 @@ import { ImageResponse } from "next/og";
 import type { ContentPage } from "./content";
 import { site } from "./site";
 
-// Share image for a guide or tool, made at build time: the page's own title on the site's zinc background,
+// Share image for a page, made at build time: the page's own title on the site's zinc background,
 // so a link pasted into WhatsApp or LinkedIn says what the page is about.
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_TYPE = "image/png";
 
 const ICON = readFile(join(process.cwd(), "public/brand/tenzy-icon-192.png"), "base64");
+export type OgText = { title: string; description: string; label: string };
+
 const KIND_LABEL: Record<ContentPage["kind"], string> = { guide: "Guide for owners", tool: "Free tool" };
 
-export async function contentOgImage(page: ContentPage) {
+export function contentOgImage(page: ContentPage) {
+  return pageOgImage({ title: page.title, description: page.description, label: KIND_LABEL[page.kind] });
+}
+
+export async function pageOgImage(page: OgText) {
   const icon = `data:image/png;base64,${await ICON}`;
   const host = new URL(site.url).host;
   return new ImageResponse(
@@ -47,7 +53,7 @@ export async function contentOgImage(page: ContentPage) {
               fontSize: 24,
             }}
           >
-            {KIND_LABEL[page.kind]}
+            {page.label}
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

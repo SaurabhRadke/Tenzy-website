@@ -2,8 +2,8 @@ import Image from "next/image";
 
 import { site } from "@/lib/site";
 
-// Horizontal lockup viewBox is 2124.5 × 720.8 (brand/tenzy in the app repo, scripts/generate-brand-kit.mjs).
-const LOCKUP_RATIO = 2124.5 / 720.8;
+// Horizontal lockup viewBox is 3978.18 × 1396 (brand/tenzy in the app repo, scripts/generate-brand-kit.mjs).
+const LOCKUP_RATIO = 3978.18 / 1396;
 
 // The Tenzy logo. "night" is the cream version for dark surfaces, "day" the ink version for cream ones.
 export function Logo({ tone = "night", height = 30, priority }: { tone?: "night" | "day"; height?: number; priority?: boolean }) {
@@ -19,7 +19,7 @@ export function Logo({ tone = "night", height = 30, priority }: { tone?: "night"
   );
 }
 
-// The round mark on its own.
+// The mark on its own.
 export function Mark({ size = 40, tone = "night" }: { size?: number; tone?: "night" | "day" }) {
   return (
     <Image

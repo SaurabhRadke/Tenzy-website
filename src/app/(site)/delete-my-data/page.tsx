@@ -8,6 +8,7 @@ import { DeletionForm } from "./deletion-form";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/delete-my-data",
   title: "Delete my data",
   description: `Ask ${site.name} to delete the usage stats or contact details you shared. Done instantly in the app, or within 30 days by web request.`,

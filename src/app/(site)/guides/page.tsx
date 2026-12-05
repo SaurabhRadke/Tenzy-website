@@ -8,6 +8,7 @@ import { GUIDES, TOOLS } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/guides",
   title: "Guides for PG, hostel and rental property owners",
   description: "Practical guides for Indian owners: running a PG or hostel, tenant police verification and rent agreements.",

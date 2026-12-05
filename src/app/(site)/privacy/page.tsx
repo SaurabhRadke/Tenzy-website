@@ -29,6 +29,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/privacy",
   title: "Privacy policy",
   description: `How ${site.name} handles your data. Tenant details, photos and ID papers stay on your phone. We only see counts such as rooms and vacant beds, and you can turn that off. Written for India's DPDP Act, 2023.`,

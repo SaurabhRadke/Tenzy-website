@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { OG_IMAGE } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -29,9 +30,9 @@ export const metadata: Metadata = {
     title,
     description: site.description,
     locale: "en_IN",
-    images: [{ url: "/brand/tenzy-og.png", width: 1200, height: 630, alt: `${site.name} – rent and tenant manager` }],
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title, description: site.description, images: ["/brand/tenzy-og.png"] },
+  twitter: { card: "summary_large_image", title, description: site.description, images: [OG_IMAGE] },
   robots: {
     index: true,
     follow: true,

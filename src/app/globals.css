@@ -174,6 +174,16 @@ code {
   }
 }
 
+/* Entrance for text: it only moves, so it is readable from the very first paint. */
+@keyframes settle {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -194,7 +204,7 @@ code {
 
 .hero-in,
 .reveal-up {
-  animation: rise 0.7s var(--ease) both;
+  animation: settle 0.5s var(--ease) both;
 }
 
 .delay-1 {
@@ -3622,4 +3632,16 @@ html.js body :is(:lang(hi), :lang(mr), :lang(mai), :lang(bn), :lang(as), :lang(t
     min-width: 0;
     max-width: 100%;
   }
+}
+
+/* ---------- Page not found ---------- */
+
+.not-found {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
 }

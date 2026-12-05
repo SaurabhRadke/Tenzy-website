@@ -5,14 +5,18 @@ import { GetAppButton } from "@/components/get-app";
 import { PageHero } from "@/components/page-parts";
 import { launched } from "@/lib/launch";
 import { cloudEnabled } from "@/lib/features";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 // https://tenzy.in/app/... links open the Tenzy app when it is installed (App Links / Universal Links).
 // Without the app, the phone lands here instead.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  ownImage: true,
+  path: "/app",
   title: "Open in the app",
-  robots: { index: false, follow: true },
-};
+  description: "This link opens in the Tenzy app.",
+  noindex: true,
+});
 
 export default function OpenInAppPage() {
   return (

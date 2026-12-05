@@ -66,6 +66,26 @@ html.js [data-reveal="words"].is-in > :not(h1, h2) {
   transform: none;
 }
 
+/* Top-of-page headline: words settle into place without ever being hidden. */
+.hero h1 .split-word {
+  animation: settle 0.6s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* If the scroll engine has not started after 2.5 s (slow network, script error), show everything. */
+@keyframes show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js:not(.motion-ready) [data-reveal],
+html.js:not(.motion-ready) [data-reveal] .split-word,
+html.js:not(.motion-ready) [data-reveal="words"] > * {
+  animation: show 0s linear 2.5s forwards;
+}
+
 /* ---------- Scrubbed text: words light up as the paragraph crosses the screen ---------- */
 
 .scrub span {

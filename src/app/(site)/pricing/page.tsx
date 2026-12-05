@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/pricing",
   title: "Pricing",
   description: `${site.name} is free for up to ${site.cloud.freePropertyLimit} properties. ${site.name} Cloud is ₹${site.cloud.priceRupees}/month for unlimited properties, backup and sync.`,

@@ -28,6 +28,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
+  ownImage: true,
   path: "/terms",
   title: "Terms of service",
   description: `The terms for using the ${site.name} rental manager app and website. Your records belong to you.`,
