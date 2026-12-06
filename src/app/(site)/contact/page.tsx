@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LuCreditCard, LuLifeBuoy, LuMail, LuScale, LuTrash2 } from "react-icons/lu";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-parts";
 import { cloudEnabled } from "@/lib/features";
 import { site } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   ownImage: true,
   path: "/contact",
-  title: "Contact",
-  description: `Get help with ${site.name}: support, billing, privacy and grievances.`,
+  title: "Contact Tenzy: support, billing and grievance officer",
+  description: `Get help with ${site.name}: app support, billing questions, privacy requests and the grievance officer. Email us and we reply within 2 working days.`,
 });
 
 const CARDS = [
@@ -24,6 +25,7 @@ const CARDS = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={pageSchema({ type: "ContactPage", path: "/contact", name: "Contact Tenzy", description: "Get help with Tenzy: app support, billing questions, privacy requests and the grievance officer." })} />
       <PageHero
         icon={LuLifeBuoy}
         title={

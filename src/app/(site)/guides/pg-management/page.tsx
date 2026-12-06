@@ -27,9 +27,19 @@ const TOC = [
   { id: "records", label: "Keep records you can trust" },
 ];
 
+const QUICK_ANSWER =
+  "Running a PG or hostel well comes down to eight habits: give every room and bed a fixed number, put rent, due date and deposit in writing, record every payment the day it arrives, send rent reminders before the due date, read electricity sub-meters on the same date each month, share house rules at move-in, settle deposits in writing at move-out, and keep records in one backed-up place.";
+
+const FAQS = [
+  { q: "How do I collect PG rent on time?", a: "Fix one due date, for example the 5th of every month. Send a reminder a few days before and another on the day, in the tenant's own language where possible. Record every payment the same day with amount, date, mode and month. Part payments should be written down as part payments, with the balance clear." },
+  { q: "How much security deposit should a PG take?", a: "Many PGs take one or two months' rent as deposit. Write the amount and the refund conditions down, record the payment, and on move-out refund the deposit with any deductions explained in writing. Rules and norms differ by city and state, so check what applies to your property." },
+  { q: "How should electricity be shared in a PG?", a: "If rooms have sub-meters, read them on the same date every month and keep a photo of each meter. Units used is this month's reading minus last month's. When roommates share one meter, split the bill by days stayed so a tenant who moved in mid-month pays only their own part." },
+  { q: "What details should I collect from a new PG tenant?", a: "Collect a photo ID, a recent photo, a phone number, a permanent address and an emergency contact, which is a parent or guardian for students. Do police verification where your city requires it. Record the move-in date, rent, deposit received and the meter reading if electricity is billed separately." },
+];
+
 export default function PgManagementGuide() {
   return (
-    <Article page={page} toc={TOC}>
+    <Article page={page} toc={TOC} quickAnswer={QUICK_ANSWER} faqs={FAQS}>
       <p>
         A PG or hostel is a small business with a lot of moving parts: beds that fill and empty, rent that arrives on
         different days, deposits, electricity, and people. Owners who stay calm usually do the same few things well.

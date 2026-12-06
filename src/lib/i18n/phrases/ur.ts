@@ -31,7 +31,6 @@ const phrases: Record<string, string> = {
   "Market complexes and office floors, rent per unit.": "مارکیٹ کمپلیکس اور دفتری منزلیں، فی یونٹ کرایہ۔",
   "Godowns and plots": "گودام اور پلاٹ",
   "Units": "یونٹ",
-  "Warehouses, farmhouses and open land, tracked the same way.": "ویئر ہاؤس، فارم ہاؤس اور کھلی زمین، اسی طرح حساب۔",
   "Features": "خصوصیات",
   "Your whole building, in your pocket.": "پوری عمارت، آپ کی جیب میں۔",
   "Built with owners in Pune, Nagpur and Indore. Nothing you don't need, everything you do.": "پونے، ناگپور اور اندور کے مالکان کے ساتھ بنائی گئی۔ فالتو کچھ نہیں، ضرورت کا سب کچھ۔",
@@ -147,6 +146,12 @@ const phrases: Record<string, string> = {
   "All rights reserved.": "جملہ حقوق محفوظ ہیں۔",
   "Made with": "پیار سے بنایا گیا",
   "in India": "ہندوستان میں",
+  "Warehouses and open land, tracked the same way.": "گودام اور کھلی زمین، اسی طرح حساب۔",
+  "Farmhouses and villas": "فارم ہاؤس اور ولا",
+  "Nights → bookings": "راتیں ← بکنگ",
+  "Rent by the night or week: calendar, advances, deposits and profit.": "رات یا ہفتے کے حساب سے کرایہ: کیلنڈر، ایڈوانس، ڈپازٹ اور منافع۔",
+  "Rent by the night": "رات کے حساب سے کرایہ",
+  "Farmhouse or villa? A booking calendar, advances, deposits and monthly profit.": "فارم ہاؤس یا ولا؟ بکنگ کیلنڈر، ایڈوانس، ڈپازٹ اور ماہانہ منافع۔",
 };
 
 export default phrases;

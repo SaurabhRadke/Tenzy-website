@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LuHeart, LuLanguages, LuShieldCheck, LuWifiOff } from "react-icons/lu";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-parts";
 import { site } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   ownImage: true,
   path: "/about",
-  title: "About",
-  description: `Why ${site.name} exists: a simple, private rent and tenant manager for Indian PG, hostel, flat and shop owners, in 14 languages.`,
+  title: "About Tenzy: a private rent and tenant manager for India",
+  description: `Why ${site.name} exists: a simple, private rent and tenant manager for Indian PG, hostel, flat and shop owners. Works offline, in 14 languages.`,
 });
 
 const PRINCIPLES = [
@@ -22,6 +23,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={pageSchema({ type: "AboutPage", path: "/about", name: "About Tenzy", description: "Why Tenzy exists: a simple, private rent and tenant manager for Indian PG, hostel, flat and shop owners." })} />
       <PageHero
         icon={LuHeart}
         title={
@@ -41,6 +43,19 @@ export default function AboutPage() {
             <p>{p.text}</p>
           </section>
         ))}
+        <section className="path-card" id="how-we-write">
+          <h2>How we write our guides</h2>
+          <p>
+            Every guide and tool on this site is written by the {site.name} team for Indian owners, in plain language. We
+            name the law or rule a point comes from, such as the Registration Act, 1908, and tell you when the answer
+            depends on your state or city. Each guide shows the date it last changed, and we update it when a rule or the
+            app changes. Guides are general information, not legal or tax advice.
+          </p>
+          <p>
+            Found a mistake or an outdated rule? Send a correction to{" "}
+            <a className="link" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will check it and fix it.
+          </p>
+        </section>
         <section className="path-card">
           <h2>Talk to us</h2>
           <p>

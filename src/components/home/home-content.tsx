@@ -8,6 +8,7 @@ import { Features, Privacy, SectionHead, Stats } from "@/components/home/feature
 import { Hero } from "@/components/home/hero";
 import { PropertyTypes } from "@/components/home/property-types";
 import { Story } from "@/components/home/story";
+import { WhatIsTenzy } from "@/components/home/what-is";
 import { JsonLd } from "@/components/json-ld";
 import { PricingCards } from "@/components/pricing-cards";
 import { GUIDES, TOOLS } from "@/lib/content";
@@ -72,6 +73,8 @@ export function HomeContent({ lang }: { lang: PageLang }) {
           ))}
         </div>
       </div>
+
+      {lang === "en" && <WhatIsTenzy />}
 
       <Story />
       <PropertyTypes />

@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { LuChartColumn, LuLogOut, LuUsers } from "react-icons/lu";
+import { LuCloud, LuLogOut, LuSmartphone, LuUsers } from "react-icons/lu";
 
 import { Logo } from "@/components/logo";
 
 import { adminSignOut } from "./login/actions";
 
 const TABS = [
-  { href: "/admin", label: "Overview", icon: LuChartColumn },
+  { href: "/admin", label: "Local app", icon: LuSmartphone },
+  { href: "/admin/cloud", label: "Cloud", icon: LuCloud },
   { href: "/admin/users", label: "Cloud users", icon: LuUsers },
 ] as const;
 

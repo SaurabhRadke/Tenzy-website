@@ -26,6 +26,11 @@ const columns: { title: string; links: { href: string; label: string; external?:
       { href: "/guides", label: "Guides" },
       { href: "/guides/pg-management", label: "How to run a PG" },
       { href: "/guides/tenant-police-verification", label: "Tenant police verification" },
+      { href: "/guides/rent-agreement", label: "Rent agreement basics" },
+      { href: "/guides/farmhouse-rental-bookkeeping", label: "Farmhouse rental bookkeeping" },
+      { href: "/guides/rent-reminder-messages", label: "Rent reminder messages" },
+      { href: "/pg-management-software", label: "PG and hostel app checklist" },
+      { href: "/farmhouse-rental-app", label: "Farmhouse rental app" },
       { href: "/tools/rent-receipt", label: "Rent receipt generator" },
       { href: "/tools/electricity-bill-split", label: "Electricity bill split" },
     ],
@@ -43,6 +48,7 @@ const columns: { title: string; links: { href: string; label: string; external?:
   {
     title: "Help",
     links: [
+      { href: "/faq", label: "Questions and answers" },
       { href: "/about", label: "About Tenzy" },
       { href: "/contact", label: "Contact us" },
       { href: `mailto:${site.supportEmail}`, label: site.supportEmail, external: true },

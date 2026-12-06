@@ -32,7 +32,7 @@ export const metadata: Metadata = pageMetadata({
   ownImage: true,
   path: "/privacy",
   title: "Privacy policy",
-  description: `How ${site.name} handles your data. Tenant details, photos and ID papers stay on your phone. We only see counts such as rooms and vacant beds, and you can turn that off. Written for India's DPDP Act, 2023.`,
+  description: `How ${site.name} handles your data: tenant details, photos and ID papers stay on your phone, and we only see counts you can turn off. Built for India's DPDP Act.`,
 });
 
 // Keep this page in step with supabase/schema.sql (what the server accepts), the app's telemetry code

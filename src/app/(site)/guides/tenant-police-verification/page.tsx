@@ -24,9 +24,19 @@ const TOC = [
   { id: "records", label: "Keeping records" },
 ];
 
+const QUICK_ANSWER =
+  "Tenant police verification means giving the local police the tenant's and the owner's details, with copies of ID, so they can check identity and address. Whether it is compulsory depends on the city or district: many police authorities require owners to report tenants and paying guests, while others only recommend it. Check your city police website or local station, and keep the acknowledgement.";
+
+const FAQS = [
+  { q: "Is police verification of tenants compulsory in India?", a: "It depends on where the property is. Many city police commissionerates and district authorities issue orders that make informing the police about tenants and paying guests compulsory, and breaking such an order can be an offence. Others only recommend it. Ask the local police station or check the city police website." },
+  { q: "What documents are needed for tenant police verification?", a: "Collect the tenant's government photo ID such as Aadhaar, voter ID, driving licence or passport, a recent passport-size photo, a permanent address and phone number. Add employer details for working tenants, or college and a guardian's contact for students. Owners also need their own ID and proof of ownership." },
+  { q: "How do I do police verification for a PG or hostel?", a: "Verify every new resident when they move in, not later in a batch. Get the form from the state police citizen portal or the local station, attach documents, submit online or in person and keep the acknowledgement. Some cities have separate PG or hostel registration, so ask the local police." },
+  { q: "How should I store tenants' ID copies?", a: "Tenant ID copies are personal data, so store them securely, keep access limited and delete them when they are no longer needed. Note the verification status against each tenant as not started, submitted or done, and keep the acknowledgement or reference number." },
+];
+
 export default function PoliceVerificationGuide() {
   return (
-    <Article page={page} toc={TOC}>
+    <Article page={page} toc={TOC} quickAnswer={QUICK_ANSWER} faqs={FAQS}>
       <p>
         Police verification means telling the local police who is living in your property, so their identity and
         background can be checked. It protects you as an owner and helps the police if something ever goes wrong.

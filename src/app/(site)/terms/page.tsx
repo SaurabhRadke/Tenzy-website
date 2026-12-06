@@ -31,7 +31,7 @@ export const metadata: Metadata = pageMetadata({
   ownImage: true,
   path: "/terms",
   title: "Terms of service",
-  description: `The terms for using the ${site.name} rental manager app and website. Your records belong to you.`,
+  description: `The terms for using the ${site.name} rental manager app and website: your records belong to you, what we provide, payments and refunds, and how to reach us.`,
 });
 
 const sections: LegalItem[] = [

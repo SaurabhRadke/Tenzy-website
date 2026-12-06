@@ -1,6 +1,6 @@
 import { Tx, TxWords } from "@/components/i18n/tx";
 import Link from "next/link";
-import { LuBell, LuBuilding2, LuCheck, LuCircleCheck, LuFingerprint, LuHistory, LuIdCard, LuShieldCheck, LuTrash2, LuX, LuZap } from "react-icons/lu";
+import { LuBell, LuBuilding2, LuCalendarDays, LuCheck, LuCircleCheck, LuFingerprint, LuHistory, LuIdCard, LuShieldCheck, LuTrash2, LuX, LuZap } from "react-icons/lu";
 
 import { site } from "@/lib/site";
 
@@ -65,6 +65,7 @@ export function Features() {
           {[
             { icon: LuIdCard, t: "Tenants and IDs", p: "Photo, Aadhaar, guardian, police verification status. All in one profile.", c: "tile tile-third" },
             { icon: LuZap, t: "Electricity", p: "Meter photos and readings. Bills split fairly between roommates.", c: "tile tile-third" },
+            { icon: LuCalendarDays, t: "Rent by the night", p: "Farmhouse or villa? A booking calendar, advances, deposits and monthly profit.", c: "tile" },
             { icon: LuHistory, t: "Move-out and history", p: "Deposits settled, rooms freed, every past tenant one search away.", c: "tile" },
             { icon: LuFingerprint, t: "Locked with your PIN", p: "Fingerprint or a 4-digit PIN keeps the app private, even if someone else picks up your phone.", c: "tile tile-half" },
             { icon: LuTrash2, t: "Undo anything", p: "Deleted a property or tenant by mistake? It waits in Trash, ready to restore.", c: "tile tile-half" },

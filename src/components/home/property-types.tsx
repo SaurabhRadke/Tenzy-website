@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { LuBedDouble, LuBuilding2, LuHouse, LuHousePlus, LuStore, LuWarehouse } from "react-icons/lu";
+import { LuBedDouble, LuBuilding2, LuHouse, LuHousePlus, LuStore, LuTreePine, LuWarehouse } from "react-icons/lu";
 
 import { Tx, TxWords } from "@/components/i18n/tx";
 import { site } from "@/lib/site";
@@ -10,7 +10,8 @@ const TYPES: { icon: IconType; title: string; unit: string; text: string }[] = [
   { icon: LuHouse, title: "Independent houses", unit: "Whole or by room", text: "Let the whole house, or rent it out room by room." },
   { icon: LuHousePlus, title: "Row houses and villas", unit: "Colony → homes", text: "A colony of homes, each with its own family and rent day." },
   { icon: LuStore, title: "Shops and offices", unit: "Complex → units", text: "Market complexes and office floors, rent per unit." },
-  { icon: LuWarehouse, title: "Godowns and plots", unit: "Units", text: "Warehouses, farmhouses and open land, tracked the same way." },
+  { icon: LuWarehouse, title: "Godowns and plots", unit: "Units", text: "Warehouses and open land, tracked the same way." },
+  { icon: LuTreePine, title: "Farmhouses and villas", unit: "Nights → bookings", text: "Rent by the night or week: calendar, advances, deposits and profit." },
 ];
 
 // A pinned row that slides sideways while the page scrolls down (wide screens); a swipeable row on phones.

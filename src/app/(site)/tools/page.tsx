@@ -5,18 +5,27 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContentCards } from "@/components/content-cards";
 import { PageHero } from "@/components/page-parts";
 import { TOOLS } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { collectionSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   ownImage: true,
   path: "/tools",
   title: "Free tools for landlords and PG owners",
-  description: "Free rent receipt generator for HRA and electricity bill split calculator. No sign-up, nothing uploaded.",
+  description: "Free tools for Indian landlords and PG owners: a rent receipt generator for HRA claims and an electricity bill split calculator. No sign-up needed.",
 });
 
 export default function ToolsPage() {
   return (
     <>
+      <JsonLd
+        data={collectionSchema({
+          path: "/tools",
+          name: "Free tools for landlords and PG owners",
+          description: "A rent receipt generator for HRA claims and an electricity bill split calculator.",
+          items: TOOLS,
+        })}
+      />
       <PageHero
         icon={LuCalculator}
         title={

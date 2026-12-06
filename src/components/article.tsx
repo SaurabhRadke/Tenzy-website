@@ -3,16 +3,41 @@ import type { ReactNode } from "react";
 import { LuArrowRight, LuCalendar, LuClock } from "react-icons/lu";
 
 import type { ContentPage } from "@/lib/content";
+import type { FaqItem } from "@/lib/faq-data";
 import { launched } from "@/lib/launch";
 import { site } from "@/lib/site";
 
 import { Breadcrumbs } from "./breadcrumbs";
+import { FaqSection } from "./faq-section";
 import { JsonLd } from "./json-ld";
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
 // Long-form guide layout: breadcrumbs, title, dates, table of contents, body, and a quiet app call to action.
-export function Article({ page, toc, children }: { page: ContentPage; toc: { id: string; label: string }[]; children: ReactNode }) {
+export type Source = { label: string; href: string };
+
+// quickAnswer: two or three sentences that answer the guide's main question on their own (shown first, marked as speakable).
+// faqs: related questions with answers written out under each heading. sources: official pages the facts come from.
+export function Article({
+  page,
+  toc,
+  quickAnswer,
+  faqs,
+  sources,
+  children,
+}: {
+  page: ContentPage;
+  toc: { id: string; label: string }[];
+  quickAnswer: string;
+  faqs: FaqItem[];
+  sources?: Source[];
+  children: ReactNode;
+}) {
+  const fullToc = [
+    ...toc,
+    ...(faqs.length ? [{ id: "faq", label: "Common questions" }] : []),
+    ...(sources?.length ? [{ id: "sources", label: "Sources" }] : []),
+  ];
   return (
     <article className="article">
       <JsonLd
@@ -24,6 +49,9 @@ export function Article({ page, toc, children }: { page: ContentPage; toc: { id:
           datePublished: page.updated,
           dateModified: page.updated,
           inLanguage: "en-IN",
+          articleSection: "Guides",
+          isPartOf: { "@id": `${site.url}/#website` },
+          speakable: { "@type": "SpeakableSpecification", cssSelector: [".article-head h1", ".quick-answer"] },
           mainEntityOfPage: `${site.url}${page.href}`,
           image: `${site.url}/brand/tenzy-og.png`,
           author: { "@type": "Organization", name: `${site.name} team`, url: `${site.url}/about` },
@@ -52,7 +80,7 @@ export function Article({ page, toc, children }: { page: ContentPage; toc: { id:
         <aside className="toc" aria-label="On this page">
           <p>On this page</p>
           <ol>
-            {toc.map((t) => (
+            {fullToc.map((t) => (
               <li key={t.id}>
                 <a href={`#${t.id}`}>{t.label}</a>
               </li>
@@ -60,7 +88,26 @@ export function Article({ page, toc, children }: { page: ContentPage; toc: { id:
           </ol>
         </aside>
         <div className="article-body prose">
+          <p className="quick-answer">
+            <strong>Quick answer: </strong>
+            {quickAnswer}
+          </p>
           {children}
+          <FaqSection faqs={faqs} />
+          {sources && sources.length > 0 && (
+            <section className="sources" aria-labelledby="sources">
+              <h2 id="sources">Sources</h2>
+              <ul>
+                {sources.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} rel="noopener">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <aside className="article-cta">
             <div>
               <strong>Keep all of this in one app</strong>

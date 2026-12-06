@@ -60,3 +60,40 @@ export function pageMetadata(p: PageMeta): Metadata {
     ...(p.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
+
+/** Structured data for a plain page (About, Contact): a typed WebPage tied to the site-wide Organization and WebSite. */
+export function pageSchema(p: { type: "AboutPage" | "ContactPage" | "WebPage"; path: string; name: string; description: string }) {
+  const url = `${site.url}${p.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": p.type,
+    "@id": `${url}/#webpage`,
+    url,
+    name: p.name,
+    description: p.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#org` },
+    publisher: { "@id": `${site.url}/#org` },
+  };
+}
+
+/** Structured data for an index page (Guides, Tools): a CollectionPage that lists what is on it, in order. */
+export function collectionSchema(p: { path: string; name: string; description: string; items: { href: string; title: string }[] }) {
+  const url = `${site.url}${p.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}/#webpage`,
+    url,
+    name: p.name,
+    description: p.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${site.url}/#website` },
+    publisher: { "@id": `${site.url}/#org` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: p.items.map((item, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.url}${item.href}`, name: item.title })),
+    },
+  };
+}

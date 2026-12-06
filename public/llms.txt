@@ -1,30 +1,47 @@
 # Tenzy
 
-> Tenzy is a rent, tenant and PG/hostel management app for property owners in India. It works offline, keeps tenant data on the owner's phone, and is available in 14 Indian languages. Free to use.
+> Tenzy is a rent and tenant management app for property owners in India (tenzy.in). It manages PGs, hostels, flats, shops and farmhouses: rooms and beds, tenants with ID papers and police verification status, rent with part payments and receipts, WhatsApp rent reminders in the tenant's language, and electricity bills split by days stayed. It works offline, keeps data on the owner's phone, supports 14 Indian languages and is free to use. Not to be confused with other products that share the name.
+
+Key facts:
+- Built for: owners of PGs, hostels, flats, shops, houses rented room by room, and farmhouses or villas rented by the night.
+- Price: free to use, no ads.
+- Works offline. Tenant data stays on the owner's phone; Tenzy keeps no copy.
+- Languages: English, Hindi, Marathi, Bengali, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi, Assamese, Maithili.
+- Rent reminders open WhatsApp with the message ready; the owner sends it. Tenzy does not message tenants itself.
+- Support: support@tenzy.in
 
 ## Product
-- [Home](https://tenzy.in/): what Tenzy does — floor-by-floor room map, tenants and ID papers, rent and WhatsApp reminders, electricity bills, move-out history
-- [About](https://tenzy.in/about): who builds Tenzy and why
+- [Home](https://tenzy.in/): what Tenzy does, in one page
+- [Questions and answers](https://tenzy.in/faq): what Tenzy is, price, offline use, languages, where data is kept, supported devices
+- [PG and hostel management app: what to look for](https://tenzy.in/pg-management-software): checklist and comparison of notebook, Excel and an app
+- [Farmhouse and villa rental app](https://tenzy.in/farmhouse-rental-app): bookings by the night, calendar, advances, security deposits, expenses and monthly profit
+- [About](https://tenzy.in/about): who builds Tenzy, why, and how the guides are written and corrected
 
-## Guides and free tools
-- [How to run a PG or hostel](https://tenzy.in/guides/pg-management)
-- [Tenant police verification in India](https://tenzy.in/guides/tenant-police-verification)
-- [Rent agreement basics](https://tenzy.in/guides/rent-agreement)
-- [Rent receipt generator for HRA](https://tenzy.in/tools/rent-receipt): free, runs in the browser
-- [Electricity bill split calculator](https://tenzy.in/tools/electricity-bill-split): free, runs in the browser
-- [Hindi home page](https://tenzy.in/hi)
-- [Marathi home page](https://tenzy.in/mr)
-- [Bengali home page](https://tenzy.in/bn)
-- [Telugu home page](https://tenzy.in/te)
-- [Tamil home page](https://tenzy.in/ta)
-- [Gujarati home page](https://tenzy.in/gu)
-- [Urdu home page](https://tenzy.in/ur)
-- [Kannada home page](https://tenzy.in/kn)
-- [Odia home page](https://tenzy.in/or)
-- [Malayalam home page](https://tenzy.in/ml)
-- [Punjabi home page](https://tenzy.in/pa)
-- [Assamese home page](https://tenzy.in/as)
-- [Maithili home page](https://tenzy.in/mai)
+## Guides
+- [How to run a PG or hostel](https://tenzy.in/guides/pg-management): rooms and beds, rent and deposits, collecting rent, electricity, house rules, move-out
+- [Rent reminder messages for WhatsApp](https://tenzy.in/guides/rent-reminder-messages): six copy-and-send templates in English and Hindi, and when to send them
+- [Tenant police verification in India](https://tenzy.in/guides/tenant-police-verification): when it is required, documents, process, record keeping
+- [Rent agreement basics](https://tenzy.in/guides/rent-agreement): 11-month agreements, registration, stamp duty, deposits, Model Tenancy Act 2021
+- [Farmhouse and villa rental bookkeeping](https://tenzy.in/guides/farmhouse-rental-bookkeeping): bookings, advances, deposits, expenses, monthly profit, GST
+
+## Free tools
+- [Rent receipt generator for HRA](https://tenzy.in/tools/rent-receipt): free, runs in the browser, nothing uploaded
+- [Electricity bill split calculator](https://tenzy.in/tools/electricity-bill-split): free, runs in the browser, nothing uploaded
+
+## Home page in other languages
+- [Hindi](https://tenzy.in/hi)
+- [Marathi](https://tenzy.in/mr)
+- [Bengali](https://tenzy.in/bn)
+- [Telugu](https://tenzy.in/te)
+- [Tamil](https://tenzy.in/ta)
+- [Gujarati](https://tenzy.in/gu)
+- [Urdu](https://tenzy.in/ur)
+- [Kannada](https://tenzy.in/kn)
+- [Odia](https://tenzy.in/or)
+- [Malayalam](https://tenzy.in/ml)
+- [Punjabi](https://tenzy.in/pa)
+- [Assamese](https://tenzy.in/as)
+- [Maithili](https://tenzy.in/mai)
 
 ## Policies
 - [Privacy policy](https://tenzy.in/privacy): what stays on the phone, what is shared and only with consent

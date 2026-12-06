@@ -24,9 +24,24 @@ const TOC = [
   { id: "renewal", label: "Renewals and rent increases" },
 ];
 
+const QUICK_ANSWER =
+  "Most rental agreements in India run for 11 months because, under the Registration Act, 1908, a lease of more than one year must be registered, and an 11-month agreement avoids compulsory registration. Stamp duty depends on the state. The Model Tenancy Act, 2021 caps the security deposit at two months' rent for homes, but only where a state has adopted it.";
+
+const FAQS = [
+  { q: "Why are rent agreements made for 11 months?", a: "Under the Registration Act, 1908, a lease for more than one year, or from year to year, must be registered at the sub-registrar's office with registration fees. Keeping the agreement to 11 months avoids that requirement, so many owners sign for 11 months and renew." },
+  { q: "Does a rent agreement have to be registered?", a: "Registration is required for a lease of more than one year. An 11-month agreement avoids it, but a registered agreement is stronger evidence in a dispute. For long stays or commercial property, registration can still be worth it. Check your state's current rules." },
+  { q: "How much security deposit does the Model Tenancy Act, 2021 allow?", a: "The Model Tenancy Act, 2021 caps the security deposit at two months' rent for residential property and six months' rent for non-residential property. It is a model law for states to adopt, so it applies only where your state has adopted it. Check your state's current law." },
+  { q: "What should a rent agreement include?", a: "A rent agreement should include the names, addresses and IDs of owner and tenant, the property and its fittings, the monthly rent, due date and late fee, the deposit and refund conditions, the start date, duration and notice period, who pays electricity and repairs, rent increase terms and house rules." },
+];
+
+const SOURCES = [
+  { label: "India Code: central Acts, including the Registration Act, 1908", href: "https://www.indiacode.nic.in/" },
+  { label: "Ministry of Housing and Urban Affairs: Model Tenancy Act, 2021", href: "https://www.mohua.gov.in/" },
+];
+
 export default function RentAgreementGuide() {
   return (
-    <Article page={page} toc={TOC}>
+    <Article page={page} toc={TOC} quickAnswer={QUICK_ANSWER} faqs={FAQS} sources={SOURCES}>
       <p>
         A written rent agreement is the simplest protection for both owner and tenant. Here is what most owners in India
         need to know before signing one.

@@ -3134,6 +3134,43 @@ textarea.input {
   scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
+/* Quick answer: the one-paragraph summary that opens a guide (also the passage read aloud by assistants). */
+.quick-answer {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.quick-answer strong {
+  color: var(--accent-strong);
+}
+
+/* Questions with the answer written out under each heading. */
+.faq-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.faq-list h3 {
+  font-size: 1.08rem;
+  margin-top: 10px;
+  color: var(--text);
+}
+
+.faq-list p {
+  color: var(--text-2);
+}
+
+.sources ul {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
 .article-cta {
   display: flex;
   justify-content: space-between;
@@ -3644,4 +3681,48 @@ html.js body :is(:lang(hi), :lang(mr), :lang(mai), :lang(bn), :lang(as), :lang(t
   gap: 16px;
   padding: 24px;
   text-align: center;
+}
+
+/* Message templates in guides */
+.prose blockquote {
+  margin: 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.prose th[scope="row"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* "At a glance" facts under a definition */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.facts > div {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.facts dt {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  color: var(--text);
 }

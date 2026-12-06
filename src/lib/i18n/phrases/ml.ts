@@ -31,7 +31,6 @@ const phrases: Record<string, string> = {
   "Market complexes and office floors, rent per unit.": "മാർക്കറ്റ് കോംപ്ലക്സുകളും ഓഫീസ് നിലകളും, യൂണിറ്റ് തിരിച്ച് വാടക.",
   "Godowns and plots": "ഗോഡൗണുകളും പ്ലോട്ടുകളും",
   "Units": "യൂണിറ്റുകൾ",
-  "Warehouses, farmhouses and open land, tracked the same way.": "വെയർഹൗസ്, ഫാംഹൗസ്, ഒഴിഞ്ഞ ഭൂമി, അതേ രീതിയിൽ കണക്ക്.",
   "Features": "സവിശേഷതകൾ",
   "Your whole building, in your pocket.": "നിങ്ങളുടെ കെട്ടിടം മുഴുവൻ, നിങ്ങളുടെ പോക്കറ്റിൽ.",
   "Built with owners in Pune, Nagpur and Indore. Nothing you don't need, everything you do.": "പൂനെ, നാഗ്പൂർ, ഇൻഡോർ എന്നിവിടങ്ങളിലെ ഉടമകളോടൊപ്പം നിർമ്മിച്ചത്. അനാവശ്യമായി ഒന്നുമില്ല, ആവശ്യമുള്ളതെല്ലാം ഉണ്ട്.",
@@ -147,6 +146,12 @@ const phrases: Record<string, string> = {
   "All rights reserved.": "എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
   "Made with": "സ്നേഹത്തോടെ നിർമ്മിച്ചത്",
   "in India": "ഇന്ത്യയിൽ",
+  "Warehouses and open land, tracked the same way.": "ഗോഡൗണുകളും ഒഴിഞ്ഞ ഭൂമിയും, അതേ രീതിയിൽ കണക്ക്.",
+  "Farmhouses and villas": "ഫാം ഹൗസുകളും വില്ലകളും",
+  "Nights → bookings": "രാത്രികൾ → ബുക്കിംഗുകൾ",
+  "Rent by the night or week: calendar, advances, deposits and profit.": "രാത്രി അല്ലെങ്കിൽ ആഴ്ച കണക്കിൽ വാടക: കലണ്ടർ, അഡ്വാൻസ്, ഡെപ്പോസിറ്റ്, ലാഭം.",
+  "Rent by the night": "രാത്രി കണക്കിൽ വാടക",
+  "Farmhouse or villa? A booking calendar, advances, deposits and monthly profit.": "ഫാം ഹൗസോ വില്ലയോ? ബുക്കിംഗ് കലണ്ടർ, അഡ്വാൻസ്, ഡെപ്പോസിറ്റ്, മാസ ലാഭം.",
 };
 
 export default phrases;
