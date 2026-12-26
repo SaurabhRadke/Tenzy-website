@@ -2792,6 +2792,38 @@ textarea.input {
   grid-column: 1 / -1;
 }
 
+.push-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 260px) 1fr;
+  gap: 12px;
+  align-items: end;
+  justify-items: start;
+}
+
+.push-row .field {
+  width: 100%;
+}
+
+.push-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.push-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.push-preview {
+  max-width: 420px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+
 .settings-form {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -2804,8 +2836,35 @@ textarea.input {
     grid-column: span 1;
   }
 
-  .admin-tabs {
+  /* The sections move to their own row that scrolls sideways. */
+  .admin-top {
+    height: auto;
+  }
+
+  .admin-top .container {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-block: 8px;
+  }
+
+  .admin-top .left {
+    display: contents;
+  }
+
+  .admin-top .admin-tag,
+  .admin-user .who {
     display: none;
+  }
+
+  .admin-tabs {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    overflow-x: auto;
+  }
+
+  .admin-tabs a {
+    flex: none;
   }
 
   .bar-row {
@@ -2816,7 +2875,8 @@ textarea.input {
     grid-template-columns: 1fr;
   }
 
-  .grant-form {
+  .grant-form,
+  .push-row {
     grid-template-columns: 1fr;
   }
 }

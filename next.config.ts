@@ -23,11 +23,12 @@ const nextConfig: NextConfig = {
     // Cloud pages are closed while Cloud is off. Temporary redirects, so they can come back.
   async redirects() {
     if (cloudEnabled) return [];
-    return ["/pricing", "/refund-policy", "/login", "/signup", "/forgot-password", "/account"].map((source) => ({
-      source,
-      destination: "/",
-      permanent: false,
-    }));
+    const toHome = ["/pricing", "/refund-policy", "/login", "/signup", "/forgot-password", "/account"];
+    const toAdmin = ["/admin/cloud", "/admin/users", "/admin/users/:id"];
+    return [
+      ...toHome.map((source) => ({ source, destination: "/", permanent: false })),
+      ...toAdmin.map((source) => ({ source, destination: "/admin", permanent: false })),
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

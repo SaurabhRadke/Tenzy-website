@@ -7,7 +7,7 @@ export const site = {
   description:
     "Tenzy is a PG, hostel and rent management app for Indian owners: rooms, tenants, rent reminders on WhatsApp and electricity bills, in 14 languages. Works offline.",
   // Must match POLICY_VERSION in the app (src/lib/telemetry/consent.ts); the app sends it with each consent.
-  policyVersion: "2026-11-v2",
+  policyVersion: "2026-12-v3",
   policyDate: "1 December 2026",
   termsDate: "1 December 2026",
   supportEmail: "support@tenzy.in",
@@ -17,7 +17,8 @@ export const site = {
   legalEntity: "Saurabh Nagorao Radke", // the person who runs Tenzy
   jurisdiction: "Nagpur, Maharashtra", // TODO: confirm with your lawyer
   // Store identifiers. They must match app.json (ios.bundleIdentifier / android.package) in the app repo.
-  androidPackage: "app.tenzy",
+  androidPackage: "in.tenzy.app", // on Google Play; can never change
+  iosBundleId: "app.tenzy",
   appStoreId: "", // TODO: the numeric Apple ID shown in App Store Connect once the app is created
   appleProviderToken: "", // TODO: App Store Connect → App Analytics → Sources → "Generate campaign link" shows it
   // Tenzy Cloud. Must match the plans row in supabase/schema.sql and the app's 2-property limit.

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { launched } from "@/lib/launch";
-import { site } from "@/lib/site";
+import { site, storeLinks } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity", "finance"],
     // Lets Chrome on Android tell the site whether the Tenzy app is already installed (getInstalledRelatedApps).
     related_applications: launched
-      ? [{ platform: "play", url: "https://play.google.com/store/apps/details?id=app.tenzy", id: "app.tenzy" }]
+      ? [{ platform: "play", url: storeLinks().play, id: site.androidPackage }]
       : [],
     prefer_related_applications: false,
     icons: [

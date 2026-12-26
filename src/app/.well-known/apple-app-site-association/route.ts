@@ -8,7 +8,7 @@ export async function GET() {
   await connection(); // read the environment per request, not at build time
   const team = process.env.APPLE_TEAM_ID ?? "";
   if (!/^[A-Z0-9]{10}$/.test(team)) return Response.json({}, { status: 404 });
-  const appId = `${team}.${site.androidPackage}`; // iOS bundle id is also app.tenzy
+  const appId = `${team}.${site.iosBundleId}`;
   return Response.json(
     {
       applinks: { details: [{ appIDs: [appId], components: [{ "/": "/app/*", comment: "Links meant for the app" }] }] },

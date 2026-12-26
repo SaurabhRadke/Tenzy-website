@@ -74,6 +74,7 @@ const sections: LegalItem[] = [
             <li>Total monthly rent as a range, such as &quot;₹1L–2.5L&quot;, never the exact amount</li>
             <li>Which features you use, and crash reports with personal details removed</li>
             <li>Your own name, mobile and email (a separate switch)</li>
+            <li>A notification address for your phone, with your app language and version (the &quot;Tips and updates&quot; switch)</li>
           </ul>
         </div>
         <div className="never">
@@ -269,6 +270,12 @@ const sections: LegalItem[] = [
         <li>
           <strong>Supabase</strong> (our data processor, Mumbai region): receives usage stats and contact details,
           unless you turned them off.
+        </li>
+        <li>
+          <strong>Expo and Google (Firebase Cloud Messaging)</strong>: deliver our messages about new versions. They
+          receive a notification address for your phone and the message, never anything about your tenants. Rent
+          reminders do not use them: your phone makes those by itself. If you turn off &quot;Tips and updates&quot; in
+          Settings, or do not allow notifications, we delete the address from our server.
         </li>
         <li>
           <strong>OpenStreetMap</strong>: when a property has a map pin, the app loads small map images for that area

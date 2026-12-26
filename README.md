@@ -42,7 +42,9 @@ Admins                  ──email + MFA (aal2)─► admin_* views, admin_gran
    - Minimum password length 8.
 5. **Authentication → Multi-Factor**: TOTP on (default). The first admin sign-in shows a QR code to scan.
 6. **Database → Extensions**: enable `pg_cron`, then run the SQL again so the daily clean-up job is scheduled.
-7. Rate limits (Authentication → Rate Limits): keep SMS low, e.g. 30/hour project-wide.
+7. **SQL Editor** → paste **`supabase/push-notifications.sql`** → Run (after the main schema; safe to run again).
+   It turns on `pg_net` and `pg_cron` and powers `/admin/notifications`.
+8. Rate limits (Authentication → Rate Limits): keep SMS low, e.g. 30/hour project-wide.
 
 ## Environment
 
@@ -75,6 +77,14 @@ The site follows the browser language (the app's 14), with a switcher in the hea
 (`dict/`) are in all 14. The rest of the home page, pricing cards and footer (`phrases/`, keyed by the English
 sentence) are in Hindi and Marathi so far; if you edit an English sentence, update its translations too. Phone
 mock-ups and other pages are English. Pages are prerendered in English and swap in the browser.
+
+## Notifications
+
+`/admin/notifications` (owner role) sends news, such as a new version, to phones that have the app. The page only
+queues a message; the database sends it to Expo's push service every minute, tries again when Expo is busy, checks
+delivery after 15 minutes and forgets phones where the app was removed. Push addresses are in the `private` schema, which
+no website page or app can read. The ready-made "new version" text in 14 languages is `src/lib/push/templates.ts`.
+Android phones need the Firebase setup described in the app project (`docs/NOTIFICATIONS.md`).
 
 ## Payments (Razorpay)
 

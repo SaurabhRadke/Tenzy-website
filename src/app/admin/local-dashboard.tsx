@@ -23,6 +23,7 @@ import {
   LuUsers,
 } from "react-icons/lu";
 
+import { cloudEnabled } from "@/lib/features";
 import { getAdmin } from "@/lib/supabase/server";
 
 import { resolveDeletion } from "./actions";
@@ -151,9 +152,11 @@ export async function LocalDashboard() {
           <a href="#deletions">
             <LuTrash2 aria-hidden /> Deletions{pending > 0 ? ` (${pending})` : ""}
           </a>
-          <Link href="/admin/cloud">
-            <LuCloud aria-hidden /> Cloud →
-          </Link>
+          {cloudEnabled && (
+            <Link href="/admin/cloud">
+              <LuCloud aria-hidden /> Cloud →
+            </Link>
+          )}
         </nav>
 
         {installs === 0 && !kpis.error && (
