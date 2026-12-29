@@ -1,6 +1,8 @@
 // Questions owners and AI assistants ask about Tenzy, answered in a few self-contained sentences.
 // Each answer names Tenzy and stands on its own, so an assistant can quote it without the page around it.
 // Keep every answer between 25 and 110 words and true to what the app does today (see src/lib/geo.test.mjs).
+import { launched } from "@/lib/launch";
+
 export type FaqItem = { q: string; a: string };
 
 export const SITE_FAQ: FaqItem[] = [
@@ -15,7 +17,9 @@ export const SITE_FAQ: FaqItem[] = [
   { q: "Can Tenzy split electricity bills between tenants?", a: "Yes. Tenzy records sub-meter readings and works out units used, so a room's electricity bill is clear and fair. For shared meters it can split the bill by days stayed, which means a tenant who moved in mid-month pays only for their own days. A free calculator is on this website too." },
   { q: "Can tenants see or log in to Tenzy?", a: "No. Tenzy is for owners only. Tenants never get an account or access to the owner's records, and Tenzy never contacts them. The only thing a tenant receives is what the owner chooses to send, such as a WhatsApp rent reminder or a rent receipt." },
   { q: "What happens to my records if I lose my phone?", a: "Because Tenzy keeps records only on the owner's phone, a lost phone means lost records unless the phone itself is backed up. Keep the phone locked with Tenzy's PIN or fingerprint and turn on the phone's own backup. Tenzy keeps no copy and cannot restore them." },
-  { q: "Which devices does Tenzy run on?", a: "Tenzy is built for Android phones first, with a desktop version planned that uses the same screens. Owners can join the waitlist on the Tenzy home page to hear when each version is ready." },
+  launched
+    ? { q: "Which devices does Tenzy run on?", a: "Tenzy runs on Android phones and is free to download from Google Play. Everything an owner enters stays on that phone and works offline. The Tenzy home page links to the store listing and shows whether a desktop version is available." }
+    : { q: "Which devices does Tenzy run on?", a: "Tenzy is built for Android phones first, with a desktop version planned that uses the same screens. Owners can join the waitlist on the Tenzy home page to hear when each version is ready." },
   { q: "How do I contact Tenzy support?", a: "Email support@tenzy.in. Tenzy is built in India for Indian property owners and the team reads every message. Questions about privacy or deleting data can go to grievance@tenzy.in, and the Delete my data page on this website explains how to request it." },
 ];
 
@@ -25,4 +29,29 @@ export const PG_SOFTWARE_FAQ: FaqItem[] = [
   { q: "What should a PG management app track?", a: "A good PG app tracks the floor and room map with bed status, tenant profiles with ID and police verification, rent due and paid including part payments, security deposits, electricity readings and move-out history. It should also send rent reminders and give receipts the tenant can use for HRA." },
   { q: "Can a PG app send rent reminders on WhatsApp?", a: "Yes. Most Indian owners and tenants already use WhatsApp, so reminders work best there. Tenzy opens WhatsApp with the reminder ready in the tenant's own language, and the owner sends it with one tap. This keeps the message personal and avoids any bulk-messaging cost." },
   { q: "Why does a PG app need to work offline?", a: "Many PGs and hostels have weak signal in rooms, basements and small towns, and an owner should still record a payment at the moment it arrives. Tenzy keeps every record on the phone, so nothing waits for a connection, and tenant data does not travel across the internet." },
+];
+
+export const FARMHOUSE_FAQ: FaqItem[] = [
+  { q: "Can I rent my farmhouse by the night in Tenzy?", a: "Yes. When you add a farmhouse, independent house or other property to Tenzy, choose By the night instead of monthly tenants. You get a booking calendar, rates, payments, deposits and expense tracking for that property." },
+  { q: "Can one app handle both my PG and my farmhouse?", a: "Yes. In Tenzy each property chooses how it is rented. Your PG or flats keep monthly rent and reminders, while the farmhouse uses nightly bookings with its own calendar, advances and expenses." },
+  { q: "How are cancellations handled?", a: "In Tenzy you set how many days ahead a guest gets a full refund and what share of the advance you keep for a late cancellation. A no-show or very late cancellation keeps what was received, and Tenzy shows the split before you confirm." },
+  { q: "Are security deposits counted as income?", a: "No. Tenzy shows a deposit as money held until you refund it or keep part of it. Only the part you keep, for example for damage, is counted as income in that month." },
+  { q: "Does the farmhouse calendar work without internet?", a: "Yes. Tenzy stores your bookings, payments and expenses on your phone, so the calendar works offline. You can check free dates or record an advance at the property even when there is no signal." },
+  { q: "Does Tenzy calculate GST on farmhouse bookings?", a: "Not yet. Tenzy keeps clean records of every booking, payment and expense, which you can share with your accountant. Ask your chartered accountant how GST applies to your property, because it depends on the tariff and your turnover." },
+];
+
+export const RENT_RECEIPT_FAQ: FaqItem[] = [
+  { q: "How do I make a rent receipt for HRA?", a: "Enter the tenant's name, owner's name, property address, monthly rent and the months you need in the Tenzy rent receipt generator. It makes one receipt per month, up to 24 at a time. Print them or save as PDF, then ask the owner to sign each one." },
+  { q: "What should a rent receipt include?", a: "A rent receipt should show the tenant's name, the owner's name and signature, the property address, the rent amount, the month it covers and how it was paid. Add the owner's PAN when the yearly rent is above ₹1,00,000, because employers ask for it with HRA claims." },
+  { q: "When is the owner's PAN needed for HRA?", a: "Employers ask for the owner's PAN when the total rent paid in the year is above ₹1,00,000, which is a little over ₹8,333 a month. Below that, PAN is usually optional. The Tenzy receipt generator shows a note when the rent you enter crosses this limit." },
+  { q: "Do rent receipts need a revenue stamp?", a: "A receipt for a cash payment above ₹5,000 normally carries a revenue stamp signed by the owner. Rent paid by UPI, bank transfer or cheque leaves its own record, so a stamp is usually not asked for. Your employer decides what it accepts." },
+  { q: "Is the Tenzy rent receipt generator free and private?", a: "Yes. The Tenzy rent receipt generator is free and needs no sign-up. The receipts are made inside your browser, so names, addresses and PAN are not sent to any server. Closing the page clears what you typed, so save the PDF first." },
+];
+
+export const BILL_SPLIT_FAQ: FaqItem[] = [
+  { q: "How do I split an electricity bill between roommates by days stayed?", a: "Add up the days each person stayed to get total person-days. Divide the bill by that number, then multiply by each person's own days. On a ₹1,168 bill, someone who stayed 30 days pays ₹778.67 and someone who stayed 15 days pays ₹389.33." },
+  { q: "How do I calculate a sub-meter electricity bill?", a: "Subtract last month's reading from this month's reading to get units used, then multiply by the rate per unit and add any fixed charge. For example, 1386 minus 1240 is 146 units, and at ₹8 a unit the bill is ₹1,168." },
+  { q: "What rate per unit should an owner charge tenants?", a: "Start from the rate on your own electricity bill, because tariffs, slabs and fixed charges differ by state and supplier. Some states limit what an owner may charge tenants for electricity, so check local rules, and write the agreed rate in the rent agreement." },
+  { q: "Should a tenant who moved in mid-month pay the full share?", a: "Splitting by days stayed is fairer. A tenant who arrived on the 16th pays only for the days after moving in, and roommates who stayed all month cover the rest. The Tenzy calculator does this when you enter each person's days." },
+  { q: "Is the electricity bill split calculator free?", a: "Yes. The Tenzy electricity bill split calculator is free, needs no sign-up and runs in your browser, so nothing you type is sent to a server. It handles up to 20 people and an optional fixed charge shared in the same way." },
 ];

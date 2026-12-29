@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { TOOLS } from "@/lib/content";
-import { site } from "@/lib/site";
+import { BILL_SPLIT_FAQ } from "@/lib/faq-data";
 
 import { BillSplitter } from "./bill-splitter";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, toolSchema } from "@/lib/seo";
 
 const page = TOOLS[1];
 
@@ -20,19 +21,7 @@ export const metadata: Metadata = pageMetadata({
 export default function BillSplitPage() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          name: page.title,
-          url: `${site.url}${page.href}`,
-          applicationCategory: "UtilitiesApplication",
-          operatingSystem: "Any",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-          publisher: { "@id": `${site.url}/#org` },
-        }}
-      />
+      <JsonLd data={toolSchema(page, "UtilitiesApplication")} />
       <header className="article-head container">
         <Breadcrumbs items={[{ name: "Free tools", href: "/tools" }, { name: "Electricity bill split", href: page.href }]} />
         <h1>Electricity bill split calculator</h1>
@@ -43,6 +32,12 @@ export default function BillSplitPage() {
       <div className="container tool-wrap">
         <BillSplitter />
         <div className="prose tool-notes">
+          <p className="quick-answer">
+            <strong>Quick answer: </strong>
+            To split an electricity bill fairly, multiply units used by the rate per unit, add any fixed charge, divide by the
+            total days everyone stayed, then multiply by each person&apos;s own days. A ₹1,168 bill shared by one person for 30
+            days and another for 15 days comes to ₹778.67 and ₹389.33.
+          </p>
           <h2>How the split works</h2>
           <ol>
             <li>Units used = current reading − previous reading.</li>
@@ -53,6 +48,7 @@ export default function BillSplitPage() {
             Read the meter on the same date every month and keep a photo. Your state electricity board&apos;s tariff
             decides the rate; slabs and fixed charges differ by state.
           </p>
+          <FaqSection faqs={BILL_SPLIT_FAQ} title="Electricity bill split questions" />
         </div>
       </div>
     </>

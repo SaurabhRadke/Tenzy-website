@@ -5,6 +5,7 @@ import { LuArrowRight, LuCalendar, LuClock } from "react-icons/lu";
 import type { ContentPage } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq-data";
 import { launched } from "@/lib/launch";
+import { ORG_REF, WEBSITE_REF } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 import { Breadcrumbs } from "./breadcrumbs";
@@ -50,12 +51,12 @@ export function Article({
           dateModified: page.updated,
           inLanguage: "en-IN",
           articleSection: "Guides",
-          isPartOf: { "@id": `${site.url}/#website` },
+          isPartOf: WEBSITE_REF,
           speakable: { "@type": "SpeakableSpecification", cssSelector: [".article-head h1", ".quick-answer"] },
           mainEntityOfPage: `${site.url}${page.href}`,
           image: `${site.url}/brand/tenzy-og.png`,
           author: { "@type": "Organization", name: `${site.name} team`, url: `${site.url}/about` },
-          publisher: { "@id": `${site.url}/#org` },
+          publisher: ORG_REF,
         }}
       />
       <header className="article-head container">

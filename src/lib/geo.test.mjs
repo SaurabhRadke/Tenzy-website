@@ -106,3 +106,29 @@ test("the footer links the new pages", () => {
   const footer = read("components/site-footer.tsx");
   for (const href of ["/faq", "/pg-management-software"]) assert.ok(footer.includes(`"${href}"`), `${href} is not in the footer`);
 });
+
+test("every tool and product page has a quick answer and visible questions", () => {
+  for (const path of [...TOOLS, "/farmhouse-rental-app", "/pg-management-software"]) {
+    const page = read(`app/(site)${path}/page.tsx`);
+    assert.match(page, /className="quick-answer"/, `${path}: no quick answer`);
+    assert.match(page, /<FaqSection /, `${path}: no questions`);
+  }
+});
+
+test("structured data outside the home page names the organisation instead of only pointing at it", () => {
+  assert.match(read("lib/seo.ts"), /ORG_REF = \{\s*"@type": "Organization",[\s\S]*?name: site\.name/);
+  const files = ["lib/seo.ts", "components/article.tsx", ...[...TOOLS, "/farmhouse-rental-app"].map((p) => `app/(site)${p}/page.tsx`)];
+  for (const file of files) {
+    assert.doesNotMatch(read(file), /\{ "@id": `\$\{site\.url\}\/#(org|website)` \}/, `${file}: bare reference to an entity defined on another page`);
+  }
+});
+
+test("legal guides cite their sources", () => {
+  for (const guide of ["tenant-police-verification", "rent-agreement"]) {
+    assert.match(read(`app/(site)/guides/${guide}/page.tsx`), /sources=\{SOURCES\}/, `${guide}: no sources`);
+  }
+});
+
+test("the devices answer follows the launch switch", () => {
+  assert.match(read("lib/faq-data.ts"), /launched\s*\?/);
+});

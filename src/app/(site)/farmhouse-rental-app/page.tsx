@@ -3,10 +3,12 @@ import Link from "next/link";
 import { LuCalendarDays, LuHandCoins, LuHouse, LuReceipt, LuShieldCheck, LuWallet } from "react-icons/lu";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-parts";
+import { FARMHOUSE_FAQ } from "@/lib/faq-data";
 import { launched } from "@/lib/launch";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const PATH = "/farmhouse-rental-app";
@@ -25,39 +27,10 @@ const FEATURES = [
   { icon: LuHouse, title: "Monthly profit and statement", text: "Income, expenses, profit, occupancy and average per night. Share a statement with a co-owner or export a CSV for your accountant." },
 ];
 
-const FAQ = [
-  { q: "Can I rent my farmhouse by the night in Tenzy?", a: "Yes. When you add a farmhouse, independent house or other property, choose \"By the night\" instead of monthly tenants. You get a booking calendar, rates, payments, deposits and expense tracking for that property." },
-  { q: "Can one app handle both my PG and my farmhouse?", a: "Yes. Each property chooses how it is rented. Your PG or flats keep monthly rent and reminders, while the farmhouse uses nightly bookings." },
-  { q: "How are cancellations handled?", a: "You set how many days ahead a guest gets a full refund and what share of the advance you keep for a late cancellation. A no-show or very late cancellation keeps what was received, and Tenzy shows the split before you confirm." },
-  { q: "Are security deposits counted as income?", a: "No. A deposit is shown as money held until you refund it or keep part of it. Only the part you keep is counted as income." },
-  { q: "Does it work without internet?", a: "Yes. Your bookings and records are stored on your phone and the app works offline." },
-  { q: "Does Tenzy calculate GST?", a: "Not yet. Tenzy keeps clean records of every booking, payment and expense. Ask your chartered accountant how GST applies to your property." },
-];
-
 export default function FarmhouseRentalPage() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "WebPage",
-              "@id": `${site.url}${PATH}/#webpage`,
-              url: `${site.url}${PATH}`,
-              name: TITLE,
-              description: DESCRIPTION,
-              inLanguage: "en-IN",
-              isPartOf: { "@id": `${site.url}/#website` },
-              about: { "@id": `${site.url}/#org` },
-            },
-            {
-              "@type": "FAQPage",
-              mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-            },
-          ],
-        }}
-      />
+      <JsonLd data={pageSchema({ type: "WebPage", path: PATH, name: TITLE, description: DESCRIPTION })} />
       <PageHero
         icon={LuHouse}
         title={
@@ -69,6 +42,15 @@ export default function FarmhouseRentalPage() {
       />
       <div className="container section-tight">
         <Breadcrumbs items={[{ name: "Farmhouse rentals", href: PATH }]} />
+
+        <div className="prose" style={{ maxWidth: 820, marginBottom: 48 }}>
+          <p className="quick-answer">
+            <strong>Quick answer: </strong>
+            {site.name} is a farmhouse and villa rental app for owners in India. It keeps one booking calendar that refuses
+            clashing dates, works out the price from your weekday, weekend and weekly rates, tracks advances, balances and
+            refundable deposits, and shows monthly profit after expenses. It works offline and is free to use.
+          </p>
+        </div>
 
         <h2 className="section-title">Built for owners who rent by the night or week</h2>
         <div className="bento" style={{ marginTop: 24 }}>
@@ -97,13 +79,7 @@ export default function FarmhouseRentalPage() {
             <Link href="/guides/farmhouse-rental-bookkeeping">farmhouse and villa rental bookkeeping</Link>.
           </p>
 
-          <h2>Questions owners ask</h2>
-          {FAQ.map((f) => (
-            <div key={f.q}>
-              <h3>{f.q}</h3>
-              <p>{f.a}</p>
-            </div>
-          ))}
+          <FaqSection faqs={FARMHOUSE_FAQ} title="Questions owners ask" />
         </div>
 
         <aside className="article-cta" style={{ marginTop: 40 }}>

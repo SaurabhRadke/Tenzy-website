@@ -34,9 +34,13 @@ const FAQS = [
   { q: "How should I store tenants' ID copies?", a: "Tenant ID copies are personal data, so store them securely, keep access limited and delete them when they are no longer needed. Note the verification status against each tenant as not started, submitted or done, and keep the acknowledgement or reference number." },
 ];
 
+const SOURCES = [
+  { label: "Delhi Police: citizen services, including tenant registration", href: "https://delhipolice.gov.in/" },
+];
+
 export default function PoliceVerificationGuide() {
   return (
-    <Article page={page} toc={TOC} quickAnswer={QUICK_ANSWER} faqs={FAQS}>
+    <Article page={page} toc={TOC} quickAnswer={QUICK_ANSWER} faqs={FAQS} sources={SOURCES}>
       <p>
         Police verification means telling the local police who is living in your property, so their identity and
         background can be checked. It protects you as an owner and helps the police if something ever goes wrong.

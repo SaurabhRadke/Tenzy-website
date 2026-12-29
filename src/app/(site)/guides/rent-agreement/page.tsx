@@ -35,6 +35,7 @@ const FAQS = [
 ];
 
 const SOURCES = [
+  { label: "PRS Legislative Research: summary of the Model Tenancy Act, 2021", href: "https://prsindia.org/billtrack/the-model-tenancy-act-2021" },
   { label: "India Code: central Acts, including the Registration Act, 1908", href: "https://www.indiacode.nic.in/" },
   { label: "Ministry of Housing and Urban Affairs: Model Tenancy Act, 2021", href: "https://www.mohua.gov.in/" },
 ];

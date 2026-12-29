@@ -61,6 +61,17 @@ export function pageMetadata(p: PageMeta): Metadata {
   };
 }
 
+// The full Organization and WebSite entries live on the home page. Crawlers read one page at a time, so other pages
+// repeat the name and address next to the shared @id instead of pointing at something they cannot see.
+export const ORG_REF = {
+  "@type": "Organization",
+  "@id": `${site.url}/#org`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/brand/tenzy-icon-512.png`,
+};
+export const WEBSITE_REF = { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url };
+
 /** Structured data for a plain page (About, Contact): a typed WebPage tied to the site-wide Organization and WebSite. */
 export function pageSchema(p: { type: "AboutPage" | "ContactPage" | "WebPage"; path: string; name: string; description: string }) {
   const url = `${site.url}${p.path}`;
@@ -72,9 +83,9 @@ export function pageSchema(p: { type: "AboutPage" | "ContactPage" | "WebPage"; p
     name: p.name,
     description: p.description,
     inLanguage: "en-IN",
-    isPartOf: { "@id": `${site.url}/#website` },
-    about: { "@id": `${site.url}/#org` },
-    publisher: { "@id": `${site.url}/#org` },
+    isPartOf: WEBSITE_REF,
+    about: ORG_REF,
+    publisher: ORG_REF,
   };
 }
 
@@ -89,11 +100,28 @@ export function collectionSchema(p: { path: string; name: string; description: s
     name: p.name,
     description: p.description,
     inLanguage: "en-IN",
-    isPartOf: { "@id": `${site.url}/#website` },
-    publisher: { "@id": `${site.url}/#org` },
+    isPartOf: WEBSITE_REF,
+    publisher: ORG_REF,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: p.items.map((item, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.url}${item.href}`, name: item.title })),
     },
+  };
+}
+
+/** Structured data for a free browser tool. */
+export function toolSchema(page: { title: string; description: string; href: string }, applicationCategory: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: page.title,
+    description: page.description,
+    url: `${site.url}${page.href}`,
+    applicationCategory,
+    operatingSystem: "Any",
+    inLanguage: "en-IN",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    publisher: ORG_REF,
   };
 }

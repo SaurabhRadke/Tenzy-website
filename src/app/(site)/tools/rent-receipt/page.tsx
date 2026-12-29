@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { TOOLS } from "@/lib/content";
-import { site } from "@/lib/site";
+import { RENT_RECEIPT_FAQ } from "@/lib/faq-data";
 
 import { ReceiptMaker } from "./receipt-maker";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, toolSchema } from "@/lib/seo";
 
 const page = TOOLS[0];
 
@@ -20,19 +21,7 @@ export const metadata: Metadata = pageMetadata({
 export default function RentReceiptPage() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          name: page.title,
-          url: `${site.url}${page.href}`,
-          applicationCategory: "FinanceApplication",
-          operatingSystem: "Any",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-          publisher: { "@id": `${site.url}/#org` },
-        }}
-      />
+      <JsonLd data={toolSchema(page, "FinanceApplication")} />
       <header className="article-head container no-print">
         <Breadcrumbs items={[{ name: "Free tools", href: "/tools" }, { name: "Rent receipt generator", href: page.href }]} />
         <h1>Rent receipt generator for HRA</h1>
@@ -44,6 +33,12 @@ export default function RentReceiptPage() {
       <div className="container tool-wrap">
         <ReceiptMaker />
         <div className="prose tool-notes no-print">
+          <p className="quick-answer">
+            <strong>Quick answer: </strong>
+            To make a rent receipt for HRA, enter the tenant&apos;s and owner&apos;s names, the property address, the monthly
+            rent and the months you need, then print or save as PDF and get the owner&apos;s signature. Add the owner&apos;s PAN
+            when the yearly rent is above ₹1,00,000.
+          </p>
           <h2>Good to know about HRA receipts</h2>
           <ul>
             <li>Employers usually ask for rent receipts to allow the HRA exemption. Each receipt shows the tenant, owner, amount, month and address.</li>
@@ -52,6 +47,7 @@ export default function RentReceiptPage() {
             <li>HRA exemption is available only under the old tax regime.</li>
           </ul>
           <p className="article-note">General information, not tax advice. Your employer&apos;s rules decide what they accept.</p>
+          <FaqSection faqs={RENT_RECEIPT_FAQ} title="Rent receipt questions" />
         </div>
       </div>
     </>

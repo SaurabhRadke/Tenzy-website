@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 const PAGES: { path: string; updated: string }[] = [
   { path: "", updated: "2026-12-06" },
   ...URL_LANGUAGES.map((lang) => ({ path: homePath(lang), updated: "2026-12-01" })),
-  { path: "/farmhouse-rental-app", updated: "2026-12-06" },
+  { path: "/farmhouse-rental-app", updated: "2026-12-29" },
   { path: "/faq", updated: "2026-12-06" },
   { path: "/pg-management-software", updated: "2026-12-06" },
   { path: "/guides", updated: "2026-12-06" },
