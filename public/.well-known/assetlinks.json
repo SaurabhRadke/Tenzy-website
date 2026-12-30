@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.tenzy.app",
+      "sha256_cert_fingerprints": ["81:D8:7A:CF:17:7C:97:76:B2:5D:82:C0:83:9A:A7:20:DE:8E:38:4B:0F:AC:D8:2F:46:51:5A:64:97:7C:50:ED"]
+    }
+  }
+]

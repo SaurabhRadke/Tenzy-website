@@ -4,3 +4,8 @@
 # Logo and share files: kept for a day, then checked again, so a new logo shows up quickly.
 /brand/*
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+
+# Android App Links check: Google reads this file to confirm tenzy.in trusts the Tenzy app.
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: public,max-age=3600
